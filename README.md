@@ -68,7 +68,7 @@ LIMITATIONS
 -----------
 - This is not an official Canon kernel driver and it is not signed by Canon. It
   uses the Windows inbox USB printer-class driver and a user-mode CAPT bridge.
-- It supports LASER SHOT LBP-1120 only, not i-SENSYS LBP112 or D1120.
+- It supports LASER SHOT LBP-1120 only.
 - USB is supported; the parallel port is not supported.
 - Final physical output must be verified with a connected printer.
 - Windows SmartScreen may show a warning until the binaries are signed with a
