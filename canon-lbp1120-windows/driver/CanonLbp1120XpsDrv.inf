@@ -1,0 +1,70 @@
+;
+; Canon LBP-1120 CAPT XPSDrv virtual queue driver.
+; Uses inbox Microsoft XPSDrv/Unidrv core components and a small GPD model.
+; The queue is consumed by CanonLbp1120Service, which renders XPS to CAPT.
+;
+
+[Version]
+Signature="$Windows NT$"
+Provider=%ProviderName%
+ClassGUID={4D36E979-E325-11CE-BFC1-08002BE10318}
+Class=Printer
+DriverVer=06/16/2026,5.2.1.0
+
+[Manufacturer]
+%ProviderName%=Canon,NTx86,NTamd64,NTx86.6.0,NTamd64.6.0
+
+[Canon.NTx86]
+%PrinterName%=Install_PreVista
+
+[Canon.NTamd64]
+%PrinterName%=Install_PreVista
+
+[Canon.NTx86.6.0]
+%PrinterName%=Install_Vista
+
+[Canon.NTamd64.6.0]
+%PrinterName%=Install_Vista
+
+[Install_PreVista]
+CopyFiles=DriverFiles
+DriverFile=mxdwdrv.dll
+PrintProcessor="MS_XPS,filterpipelineprintproc.dll"
+ConfigFile=UniDrvUI.dll
+HelpFile=UniDrv.HLP
+DataFile=CanonLbp1120XpsDrv.gpd
+Include=NTPRINT.INF,MSXPSDRV.INF
+Needs=UNIDRV.OEM,XPSGPD.OEM,XPSDRV.OEM
+
+[Install_Vista]
+CopyFiles=DriverFiles
+DriverFile=mxdwdrv.dll
+ConfigFile=UniDrvUI.dll
+HelpFile=UniDrv.HLP
+DataFile=CanonLbp1120XpsDrv.gpd
+CoreDriverSections="{D20EA372-DD35-4950-9ED8-A6335AFE79F0},UNIDRV.OEM","{D20EA372-DD35-4950-9ED8-A6335AFE79F5},XPSDRV.OEM,XPSGPD.OEM"
+
+[PrinterPackageInstallation.x86]
+PackageAware=TRUE
+CoreDriverDependencies={D20EA372-DD35-4950-9ED8-A6335AFE79F0},{D20EA372-DD35-4950-9ED8-A6335AFE79F5}
+
+[PrinterPackageInstallation.amd64]
+PackageAware=TRUE
+CoreDriverDependencies={D20EA372-DD35-4950-9ED8-A6335AFE79F0},{D20EA372-DD35-4950-9ED8-A6335AFE79F5}
+
+[DestinationDirs]
+DefaultDestDir=66000
+
+[DriverFiles]
+CanonLbp1120XpsDrv.gpd
+
+[SourceDisksNames]
+1=%DiskName%,,
+
+[SourceDisksFiles]
+CanonLbp1120XpsDrv.gpd=1
+
+[Strings]
+ProviderName="dertravenb"
+PrinterName="Canon LBP-1120 CAPT XPSDrv"
+DiskName="Canon LBP-1120 CAPT XPSDrv"

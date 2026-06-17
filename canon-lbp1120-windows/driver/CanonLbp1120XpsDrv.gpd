@@ -1,0 +1,124 @@
+*GPDFileVersion: "1.0"
+*GPDSpecVersion: "1.0"
+*GPDFileName: "CanonLbp1120XpsDrv.gpd"
+*Include: "msxpsinc.gpd"
+*Include: "StdNames.gpd"
+*ModelName: "Canon LBP-1120 CAPT XPSDrv"
+*MasterUnits: PAIR(1200, 1200)
+*ResourceDLL: "unires.dll"
+*PrinterType: PAGE
+*MaxCopies: 99
+
+*Feature: PaperSize
+{
+    *rcNameID: =PAPER_SIZE_DISPLAY
+    *DefaultOption: A4
+
+    *Option: A4
+    {
+        *rcNameID: =RCID_DMPAPER_SYSTEM_NAME
+        *PageProtectMem: 4249
+        *switch: Orientation
+        {
+            *case: PORTRAIT
+            {
+                *PrintableArea: PAIR(9352, 13628)
+                *PrintableOrigin: PAIR(284, 200)
+                *CursorOrigin: PAIR(284, 200)
+            }
+            *case: LANDSCAPE_CC270
+            {
+                *PrintableArea: PAIR(9520, 13556)
+                *PrintableOrigin: PAIR(200, 236)
+                *CursorOrigin: PAIR(200, 13792)
+            }
+        }
+    }
+
+    *Option: LETTER
+    {
+        *rcNameID: =RCID_DMPAPER_SYSTEM_NAME
+        *PageProtectMem: 1028
+        *switch: Orientation
+        {
+            *case: PORTRAIT
+            {
+                *PrintableArea: PAIR(9500, 12500)
+                *PrintableOrigin: PAIR(400, 400)
+                *CursorOrigin: PAIR(300, 300)
+            }
+            *case: LANDSCAPE_CC270
+            {
+                *PrintableArea: PAIR(9500, 12200)
+                *PrintableOrigin: PAIR(450, 300)
+                *CursorOrigin: PAIR(200, 12900)
+            }
+        }
+    }
+}
+
+*Feature: Orientation
+{
+    *rcNameID: =ORIENTATION_DISPLAY
+    *DefaultOption: PORTRAIT
+
+    *Option: PORTRAIT
+    {
+        *rcNameID: =PORTRAIT_DISPLAY
+    }
+
+    *Option: LANDSCAPE_CC270
+    {
+        *rcNameID: =LANDSCAPE_DISPLAY
+    }
+}
+
+*Feature: ColorMode
+{
+    *rcNameID: =COLOR_PRINTING_MODE_DISPLAY
+    *DefaultOption: Grayscale
+
+    *Option: Mono
+    {
+        *rcNameID: =MONO_DISPLAY
+        *DevNumOfPlanes: 1
+        *DevBPP: 1
+        *Color?: FALSE
+    }
+
+    *Option: Grayscale
+    {
+        *rcNameID: =8BPP_DISPLAY
+        *DevNumOfPlanes: 1
+        *DevBPP: 8
+        *DrvBPP: 8
+        *PaletteSize: 256
+        *Color?: FALSE
+    }
+}
+
+*Feature: Resolution
+{
+    *rcNameID: =RESOLUTION_DISPLAY
+    *DefaultOption: DPI600
+
+    *Option: DPI600
+    {
+        *Name: "600 x 600 " =DOTS_PER_INCH
+        *DPI: PAIR(600, 600)
+        *TextDPI: PAIR(600, 600)
+        *SpotDiameter: 100
+    }
+}
+
+*Feature: InputBin
+{
+    *rcNameID: =PAPER_SOURCE_DISPLAY
+    *DefaultOption: UPPER
+    *ConcealFromUI?: TRUE
+
+    *Option: UPPER
+    {
+        *rcNameID: =UPPER_TRAY_DISPLAY
+    }
+}

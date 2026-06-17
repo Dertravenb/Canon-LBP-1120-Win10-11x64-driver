@@ -1,0 +1,35 @@
+CANON LBP-1120 DIAGNOSTICS
+==========================
+
+When the printer is available again:
+
+1. Connect the USB cable, power on the printer, and load paper.
+2. Close old Canon CAPT Status Window applications if they are running.
+3. Open the Start menu and run "Canon LBP-1120 Diagnostics".
+4. A file named Canon-LBP1120-Diagnostics-*.zip will appear on the Desktop.
+
+PRIVACY
+-------
+
+The normal diagnostic ZIP does not include document contents, document names,
+the user name, raw job history, or raw state files. Document names are replaced
+with short irreversible SHA-256 tokens and user-profile paths are redacted.
+
+For local deep analysis with private data, run manually:
+
+powershell -ExecutionPolicy Bypass -File .\Collect-CanonLbp1120-Diagnostics.ps1 -IncludePrivateData
+
+Do not share that private ZIP with anyone until you have reviewed its contents.
+
+WHAT THE REPORT CONTAINS
+------------------------
+
+- USB state and CAPT status probe;
+- system queue state and anonymized pending jobs;
+- service states such as waiting for USB/paper, USB error, CAPT error, or queue error;
+- atomic job-state records and receipt counts used to prevent duplicate printing;
+- active print profile, anonymized history, and quarantined XPS counts;
+- CanonLbp1120Service events from the Windows Application log for the last 7 days;
+- anonymized service log and built-in 600 dpi self-test results.
+
+The ZIP does not include documents, XPS/SPL data, or CAPT raster output.
