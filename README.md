@@ -1,4 +1,4 @@
-CANON LASER SHOT LBP-1120 CONTROL CENTER 5.2.0
+CANON LASER SHOT LBP-1120 CONTROL CENTER
 ==============================================
 
 Unofficial user-mode CAPT driver for Canon LASER SHOT LBP-1120
